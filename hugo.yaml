@@ -3,6 +3,10 @@ locale: zh-cn
 title: 云弋
 theme: PaperMod
 
+caches:
+  images:
+    dir: :cacheDir/images
+
 markup:
   highlight:
     noClasses: false       # 使用 CSS 类，方便主题控制样式
