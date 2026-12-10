@@ -1,6 +1,6 @@
 ---
 date: '2026-12-10T13:14:06+08:00'
-draft: true
+draft: false
 title: 'Skills'
 categories:
   - AI
