@@ -27,7 +27,9 @@ params:
   TocSide: 'right'
   ShowReadingTime: true
   ShowShareButtons: true
-  ShowPostNavLinks: true
+  # ShowPostNavLinks: true
+  ShowBreadCrumbs: true   # 面包屑
+  ShowCodeCopyButtons: true
 
 menu:
   main:
