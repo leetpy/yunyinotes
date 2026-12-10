@@ -7,6 +7,12 @@ caches:
   images:
     dir: :cacheDir/images
 
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON # necessary for search
+
 markup:
   highlight:
     noClasses: false       # 使用 CSS 类，方便主题控制样式
@@ -20,6 +26,8 @@ params:
   UseHugoToc: true    # 使用 Hugo 内置的目录生成逻辑
   TocSide: 'right'
   ShowReadingTime: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
 
 menu:
   main:
