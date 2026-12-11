@@ -4,6 +4,7 @@ draft: false
 title: "AI基本概念"
 categories:
   - AI
+description: "AI介绍"
 ---
 
 ## 什么是大模型
