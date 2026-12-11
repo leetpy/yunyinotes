@@ -1,0 +1,100 @@
+/* assets/css/extended/custom.css */
+.custom-callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  border-left: 5px solid;
+}
+.callout-title { font-weight: bold; margin-bottom: 0.5rem; }
+.callout-content p { margin: 0; }
+
+/* 不同类型颜色 */
+.custom-callout.info { background: #e3f2fd; border-color: #2196f3; color: #0d47a1; }
+.custom-callout.warning { background: #fff8e1; border-color: #ff9800; color: #e65100; }
+.custom-callout.danger { background: #ffebee; border-color: #f44336; color: #b71c1c; }
+
+/* ========================================
+   文章标题自动编号 + 样式美化
+   ======================================== */
+
+
+/* Congo 文章标题自动编号 */
+
+/* 文章正文初始化计数器 */
+.prose {
+  counter-reset: h2-counter;
+}
+
+/* 二级标题 */
+.prose h2 {
+  counter-increment: h2-counter;
+  counter-reset: h3-counter;
+}
+
+.prose h2::before {
+  content: counter(h2-counter) ". ";
+}
+
+/* 三级标题 */
+.prose h3 {
+  counter-increment: h3-counter;
+  counter-reset: h4-counter;
+}
+
+.prose h3::before {
+  content: counter(h2-counter) "." counter(h3-counter) " ";
+}
+
+/* 四级标题 */
+.prose h4 {
+  counter-increment: h4-counter;
+}
+
+.prose h4::before {
+  content: counter(h2-counter) "." counter(h3-counter) "." counter(h4-counter) " ";
+}
+
+/* TOC 自动编号 */
+#TableOfContents {
+  counter-reset: toc-h2;
+}
+
+#TableOfContents > ul {
+  list-style: none;
+}
+
+#TableOfContents > ul > li {
+  counter-increment: toc-h2;
+  counter-reset: toc-h3;
+}
+
+#TableOfContents > ul > li > a::before {
+  content: counter(toc-h2) ". ";
+}
+
+/* 第二级目录 */
+#TableOfContents > ul > li > ul {
+  list-style: none;
+}
+
+#TableOfContents > ul > li > ul > li {
+  counter-increment: toc-h3;
+  counter-reset: toc-h4;
+}
+
+#TableOfContents > ul > li > ul > li > a::before {
+  content: counter(toc-h2) "." counter(toc-h3) " ";
+}
+
+/* 第三级目录 */
+#TableOfContents > ul > li > ul > li > ul {
+  list-style: none;
+}
+
+#TableOfContents > ul > li > ul > li > ul > li {
+  counter-increment: toc-h4;
+}
+
+#TableOfContents > ul > li > ul > li > ul > li > a::before {
+  content: counter(toc-h2) "." counter(toc-h3) "." counter(toc-h4) " ";
+}

@@ -14,21 +14,24 @@ outputs:
     - JSON # necessary for search
 
 markup:
+  goldmark:
+    renderer:
+      unsafe: true
   highlight:
-    noClasses: false       # 使用 CSS 类，方便主题控制样式
-    lineNos: true          # 开启行号显示
+    noClasses: false # 使用 CSS 类，方便主题控制样式
+    lineNos: true # 开启行号显示
     lineNumbersInTable: true # 将行号和代码放在表格中，复制代码时不会带上行号
-    style: "monokai"       # 代码高亮主题（可选：github, dracula, monokai 等
+    style: "monokai" # 代码高亮主题（可选：github, dracula, monokai 等
 
 params:
-  ShowToc: true       # 全局开启目录
-  TocOpen: false      # 目录是否默认展开（true 为展开，false 为折叠）
-  UseHugoToc: true    # 使用 Hugo 内置的目录生成逻辑
-  TocSide: 'right'
+  ShowToc: true # 全局开启目录
+  TocOpen: false # 目录是否默认展开（true 为展开，false 为折叠）
+  UseHugoToc: true # 使用 Hugo 内置的目录生成逻辑
+  TocSide: "right"
   ShowReadingTime: true
   ShowShareButtons: true
   # ShowPostNavLinks: true
-  ShowBreadCrumbs: true   # 面包屑
+  ShowBreadCrumbs: true # 面包屑
   ShowCodeCopyButtons: true
 
 menu:
@@ -54,9 +57,9 @@ menu:
       weight: 4
 
     - identifier: works
-      name: 作品展示  # 菜单显示的名称
-      url: /works/    # 对应 content/works 目录
-      weight: 5       # 调整权重以控制位置
+      name: 作品展示 # 菜单显示的名称
+      url: /works/ # 对应 content/works 目录
+      weight: 5 # 调整权重以控制位置
 
     - identifier: search
       name: 搜索

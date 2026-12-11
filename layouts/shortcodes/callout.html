@@ -1,0 +1,13 @@
+<!-- layouts/shortcodes/callout.html -->
+ <div style="border: 2px solid red; padding: 20px;">
+  这里是硬编码的测试内容
+</div>
+
+<div class="custom-callout {{ .Get "type" | default "info" }}">
+  <div class="callout-title">
+    {{ .Get "title" | default "提示" }}
+  </div>
+  <div class="callout-content">
+    {{ .Inner }}
+  </div>
+</div>
