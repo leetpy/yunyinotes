@@ -7,7 +7,7 @@ title = "云弋的博客"
 # copyright = "Copy, _right?_ :thinking_face:"
 
 [params]
-  dateFormat = "2 January 2006"
+  dateFormat = "2006-01-02"
 
   # mainSections = ["section1", "section2"]
   # description = "My awesome website"

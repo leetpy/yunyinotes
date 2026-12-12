@@ -6,7 +6,7 @@ categories:
   - AI
 ---
 
-## 1. Codex 使用
+## Codex 使用
 
 ```python
 import sys

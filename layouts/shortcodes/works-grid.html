@@ -1,0 +1,37 @@
+<div class="works-grid-container not-prose">
+  {{ range transform.Unmarshal .Inner }}
+    {{ if .link }}
+      <a class="work-card" href="{{ .link }}" target="_blank" rel="noopener noreferrer">
+    {{ else }}
+      <article class="work-card">
+    {{ end }}
+      <div class="work-thumb" data-cover="{{ .cover }}" aria-hidden="true">
+        {{ if .thumb }}
+          <img src="{{ .thumb }}" alt="">
+        {{ else }}
+          <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <circle cx="160" cy="90" r="66" fill="white" opacity=".45" stroke="none"/>
+            {{ if eq .cover "journal" }}
+              <g transform="rotate(-9 160 90)">
+                <rect x="122" y="43" width="76" height="94" rx="7" fill="white"/>
+                <path d="M135 43v94m14-67h34m-34 11h24m1-38v16l6-4 6 4V43"/>
+              </g>
+            {{ else if eq .cover "campus" }}
+              <path fill="white" d="M102 76l58-34 58 34zM112 82h96v43h-96z"/>
+              <path d="M123 82v43m15-43v43m15-43v43m14-43v43m15-43v43m15-43v43m-92 0h110m-117 8h124"/>
+              <circle cx="160" cy="62" r="5"/>
+            {{ else }}
+              <path fill="white" d="M144 73h56q14 0 14 14v22q0 14-14 14v14l-18-14h-38q-14 0-14-14V87q0-14 14-14Z"/>
+              <path fill="white" d="M119 47h54q14 0 14 14v26q0 14-14 14h-36l-18 14v-14q-14 0-14-14V61q0-14 14-14Z"/>
+              <path d="M125 68h42m-42 12h26"/>
+            {{ end }}
+          </svg>
+        {{ end }}
+      </div>
+      <div class="work-info">
+        <h2 class="work-title">{{ .title }}{{ with .platform }}<small>{{ . }}</small>{{ end }}{{ if .link }}<span aria-hidden="true">↗</span>{{ end }}</h2>
+        <p class="work-desc">{{ .desc }}</p>
+      </div>
+    {{ if .link }}</a>{{ else }}</article>{{ end }}
+  {{ end }}
+</div>

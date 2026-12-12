@@ -3,7 +3,8 @@
 # https://jpanther.github.io/congo/docs/getting-started/
 
 baseURL = "https://yunyinotes.yunyi9023.workers.dev/"
-languageCode = "zh-cn"
+#languageCode = "zh-cn"
+locale = "zh-cn"
 defaultContentLanguage = "zh-cn"
 theme = "congo"
 

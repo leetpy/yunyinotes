@@ -1,7 +1,7 @@
 ---
 title: "{{ .Name | humanize }}"
 date: "{{ .Date }}"
-draft: true
+draft: false
 description: ""
 summary: ""
 tags: []

@@ -26,6 +26,11 @@
   weight = 30
 
 [[main]]
+  name = "作品展示"
+  url = "/works"
+  weight = 40
+
+[[main]]
   identifier = "search"
   weight = 99
   [main.params]
