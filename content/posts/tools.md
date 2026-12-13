@@ -8,6 +8,7 @@ title = 'Tools'
 
 ## 远程控制
 
+- [rustdesk](https://rustdesk.com/)
 ## 画图
 
 {{% callout type="info" title="注意" %}}

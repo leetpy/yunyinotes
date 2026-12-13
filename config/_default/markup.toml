@@ -13,6 +13,8 @@
 
 [highlight]
   noClasses = false
+  lineNos = true
+  lineNumbersInTable = true # Keep line numbers separate from the copied code.
 
 [tableOfContents]
   startLevel = 2

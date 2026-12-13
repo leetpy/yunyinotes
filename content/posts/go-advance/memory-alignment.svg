@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 326" role="img" aria-labelledby="title desc">
+  <title id="title">Go 结构体内存布局：24 B 对比 16 B</title>
+  <desc id="desc">每格一字节。重排前：Flag 1 字节，字段间填充 7 字节，ID 8 字节，Count 2 字节，尾部填充 6 字节。重排后：ID 8 字节，Count 2 字节，Flag 1 字节，尾部填充 5 字节。</desc>
+  <defs>
+    <pattern id="pad" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e2e8f0"/>
+      <path d="M-2 2L2-2M0 8L8 0M6 10L10 6" stroke="#94a3b8" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="grid" x="54" width="30" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 0V42" stroke="#0f172a" stroke-opacity=".25" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="838" height="324" rx="20" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="system-ui, sans-serif" fill="#0f172a">
+    <text x="54" y="40" font-size="25" font-weight="700">结构体内存布局 · amd64</text>
+    <text x="786" y="40" text-anchor="end" font-size="18" fill="#475569">每格 1 字节</text>
+    <text x="54" y="82" font-size="20" font-weight="700">重排前 · 24 B</text>
+    <text x="54" y="182" font-size="20" font-weight="700">重排后 · 16 B</text>
+    <g stroke="#475569" stroke-width="1">
+      <rect x="54" y="93" width="30" height="42" fill="#fbbf24"/>
+      <rect x="84" y="93" width="210" height="42" fill="url(#pad)"/>
+      <rect x="294" y="93" width="240" height="42" fill="#7dd3fc"/>
+      <rect x="534" y="93" width="60" height="42" fill="#86efac"/>
+      <rect x="594" y="93" width="180" height="42" fill="url(#pad)"/>
+      <rect x="54" y="193" width="240" height="42" fill="#7dd3fc"/>
+      <rect x="294" y="193" width="60" height="42" fill="#86efac"/>
+      <rect x="354" y="193" width="30" height="42" fill="#fbbf24"/>
+      <rect x="384" y="193" width="150" height="42" fill="url(#pad)"/>
+    </g>
+    <path d="M54 93h720v42H54zM54 193h480v42H54z" fill="url(#grid)"/>
+    <g text-anchor="middle" font-size="17" font-weight="650">
+      <text x="189" y="120">字段间填充 7 B</text>
+      <text x="414" y="120">ID · 8 B</text>
+      <text x="684" y="120">尾部填充 6 B</text>
+      <text x="174" y="220">ID · 8 B</text>
+      <text x="459" y="220">尾部填充 5 B</text>
+    </g>
+    <g text-anchor="middle" fill="#475569" font-size="16" font-family="monospace">
+      <text x="54" y="156">0</text><text x="84" y="156">1</text><text x="294" y="156">8</text><text x="534" y="156">16</text><text x="594" y="156">18</text><text x="774" y="156">24</text>
+      <text x="54" y="256">0</text><text x="294" y="256">8</text><text x="354" y="256">10</text><text x="384" y="256">11</text><text x="534" y="256">16</text>
+    </g>
+    <g font-size="18">
+      <rect x="54" y="282" width="18" height="18" rx="3" fill="#fbbf24"/><text x="82" y="297">Flag</text>
+      <rect x="165" y="282" width="18" height="18" rx="3" fill="#7dd3fc"/><text x="193" y="297">ID</text>
+      <rect x="242" y="282" width="18" height="18" rx="3" fill="#86efac"/><text x="270" y="297">Count</text>
+      <rect x="361" y="282" width="18" height="18" rx="3" fill="url(#pad)"/><text x="389" y="297">填充</text>
+      <text x="786" y="297" text-anchor="end" fill="#475569">数字为字节偏移</text>
+    </g>
+  </g>
+</svg>
